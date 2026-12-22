@@ -79,7 +79,7 @@ def gui():
     header.pack(fill="x")
     tk.Label(header, text="CLOUDVAULT  /  AUTOMATED CLOUD BACKUP", fg="white",
              bg="#15334b", font=("Segoe UI", 17, "bold")).pack(anchor="w")
-    tk.Label(header, text="Back up local files to Amazon S3, or use the offline demonstration.",
+    tk.Label(header, text="Back up local files to Amazon S3, or use the offline backup mode.",
              fg="#c9e4f7", bg="#15334b", font=("Segoe UI", 10)).pack(anchor="w", pady=(4, 0))
     body = ttk.Frame(root, padding=18)
     body.pack(fill="both", expand=True)
@@ -89,7 +89,7 @@ def gui():
     folder = tk.StringVar(value=str(BASE / "sample_files"))
     destination = tk.StringVar(value=str(BASE / "restores"))
     interval = tk.StringVar(value="1")
-    status = tk.StringVar(value="Ready. Select Backup Now for the offline demo.")
+    status = tk.StringVar(value="Ready. Select Backup Now for the offline mode.")
     auto = {"job": None, "settings": None}
     settings = ttk.Frame(body)
     settings.pack(fill="x")

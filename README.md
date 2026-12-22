@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![AWS S3](https://img.shields.io/badge/Amazon%20S3-Object%20Storage-569A31?logo=amazons3&logoColor=white)
 ![Boto3](https://img.shields.io/badge/Boto3-AWS%20SDK-FF9900)
-![Offline](https://img.shields.io/badge/Offline-Demo%20Available-0F766E)
+![Offline](https://img.shields.io/badge/Offline-Mode%20Available-0F766E)
 
 A beginner-friendly **cloud computing project** that automates the backup and recovery of local files. CloudVault compresses a folder into a timestamped ZIP archive, saves it to Amazon S3 or an offline storage folder, maintains backup history, and restores selected backups without overwriting the originals.
 
@@ -17,7 +17,7 @@ Manual backups are slow, repetitive and easy to forget. CloudVault provides a re
 | --- | --- |
 | Backup | Compress files and subfolders into uniquely named ZIP archives |
 | Cloud storage | Upload and download backups using the AWS SDK for Python (Boto3) |
-| Offline demo | Run the same workflow on a local folder without AWS or internet |
+| Offline mode | Run the same workflow on a local folder without AWS or internet |
 | History | View backup object names, compressed size and UTC timestamps |
 | Restore | Extract a selected backup into a separate directory |
 | Automation | Repeat backups at a selected interval or via Windows Task Scheduler |
@@ -54,7 +54,7 @@ flowchart LR
 
 ## Quick start
 
-### Offline mode (recommended for the first demo)
+### Offline mode (recommended for the first run)
 
 ```bash
 git clone https://github.com/Akshita715/CloudVault-Automated-Cloud-Backup-System.git
@@ -70,7 +70,7 @@ On Windows, double-click **Run_Project.bat** instead if preferred.
 4. Verify the recovered files inside restores.
 5. Start the automatic backup timer to create multiple snapshots, then click **Stop**.
 
-The offline demo requires only Python with Tkinter. No cloud credentials or internet connection are needed.
+The offline mode requires only Python with Tkinter. No cloud credentials or internet connection are needed.
 
 ### Amazon S3 mode
 
@@ -101,7 +101,7 @@ python app.py --mode s3 --bucket YOUR_BUCKET_NAME --region ap-south-1 backup sam
 python app.py --mode s3 --bucket YOUR_BUCKET_NAME --region ap-south-1 history
 ```
 
-The scheduler runs while the program is open. To stop recurring terminal backups, press Ctrl+C. For daily Windows backups, use Task Scheduler as described in the setup guide. AWS storage and transfer can incur charges depending on your plan; use small synthetic files for demonstrations.
+The scheduler runs while the program is open. To stop recurring terminal backups, press Ctrl+C. For daily Windows backups, use Task Scheduler as described in the setup guide. AWS storage and transfer can incur charges depending on your plan; use small synthetic files for testing.
 
 ## Repository structure
 
@@ -114,12 +114,12 @@ CloudVault/
 |-- iam-policy-example.json  # Template for scoped S3 access
 |-- Run_Project.bat          # Windows offline launcher
 |-- Run_Cloud_Mode.bat       # Windows cloud-mode launcher
-|-- Run_Offline_Demo.bat     # Terminal demonstration
+|-- Run_Offline_Backup.bat     # Terminal backup workflow
 |-- sample_files/            # Only synthetic test data
 |-- docs/
 |   |-- setup.md             # Full step-by-step setup
 |   |-- architecture.md      # Code walkthrough and design analysis
-|   `-- demo.md              # Verified results and demo procedure
+|   `-- verification.md              # Verified results and verification procedure
 `-- .gitignore
 ```
 
@@ -131,13 +131,13 @@ python -m unittest -v
 
 All five automated tests passed on Python 3.14 on Windows, including local backup/restore, a simulated S3 adapter, nested/binary files, empty folders and unsafe archive rejection. A separate live S3 test uploaded two synthetic files as a 333-byte encrypted ZIP, listed it in backup history, downloaded it and restored it. SHA-256 hashes of both restored files matched the originals. A short automatic backup run produced two additional offline snapshots.
 
-See [Demo and verification results](docs/demo.md) for the reproducible steps.
+See [Backup and verification results](docs/verification.md) for the reproducible steps.
 
 ## Design analysis
 
 CloudVault separates user controls, backup logic and storage operations. Both storage modes expose upload, download and history operations, making the same backup and restore functions reusable. Timestamped object names preserve previous snapshots. A temporary ZIP is removed after use, and restoration is isolated from source data.
 
-**Limitations:** backups are full snapshots, not incremental; the local demo is not a substitute for independent off-site storage; the GUI performs transfers synchronously; an automated backup process requires the computer and, for AWS mode, a valid network connection and AWS credentials. No automatic cloud deletion or paid resource provisioning is performed by the application.
+**Limitations:** backups are full snapshots, not incremental; the local mode is not a substitute for independent off-site storage; the GUI performs transfers synchronously; an automated backup process requires the computer and, for AWS mode, a valid network connection and AWS credentials. No automatic cloud deletion or paid resource provisioning is performed by the application.
 
 Read the [Architecture and code walkthrough](docs/architecture.md) for module-by-module explanations and security considerations.
 

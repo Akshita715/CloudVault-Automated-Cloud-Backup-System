@@ -15,7 +15,7 @@ This project automatically compresses a local folder into a timestamped ZIP arch
 7. Select the backup row, then click **Restore Selected**.
 8. The restored files appear in a new folder under `restores`. Original files are never overwritten.
 9. Change the source folder with Browse if you want to test your own sample folder.
-10. To demonstrate automation, set Auto backup every to 0.1 (6 seconds) or 1 (one minute) and click **Start Auto Backup**. It immediately creates a backup, then repeats. Click **Stop** after two or three backups appear.
+10. To show automation, set Auto backup every to 0.1 (6 seconds) or 1 (one minute) and click **Start Auto Backup**. It immediately creates a backup, then repeats. Click **Stop** after two or three backups appear.
 
 If Python is already installed, nothing else is needed for offline use. Verify from Command Prompt with `py -3 --version` (or `python --version`). If missing, install Python from https://www.python.org/downloads/windows/ with the default Tcl/Tk component and PATH option. Python installation itself requires internet once.
 
@@ -52,11 +52,11 @@ You can use `python` instead of `py -3` if that is your Python executable.
 4. Open the S3 console, open the bucket and the `college-backups/` prefix. A uniquely timestamped ZIP should be present.
 5. Click Refresh History. It lists matching objects in your S3 bucket, even after restarting the project.
 6. Select the backup and click Restore Selected. Boto3 downloads and extracts it to a new restore folder.
-7. To demonstrate recurring uploads, set 1 minute then Start Auto Backup (stop after testing).
+7. To show recurring uploads, set 1 minute then Start Auto Backup (stop after testing).
 8. Screenshots you can capture: GUI before backup, backup success and history, S3 bucket showing ZIP, restored folder. Do not include access keys or private files.
 
 ### IAM example
-The provided `iam-policy-example.json` is an example only. Replace YOUR_BUCKET_NAME in the resource ARN with your own bucket name, then have the account administrator attach the policy to the authorized identity. Bucket and KMS policies may require additional permissions; use the bucket's default SSE-S3 encryption for this beginner demo.
+The provided `iam-policy-example.json` is an example only. Replace YOUR_BUCKET_NAME in the resource ARN with your own bucket name, then have the account administrator attach the policy to the authorized identity. Bucket and KMS policies may require additional permissions; use the bucket's default SSE-S3 encryption for this beginner project.
 
 ## 3. Command line (real automation)
 
@@ -98,10 +98,10 @@ Only choose one command; the first is offline, the second uses real S3. GUI auto
 AutomatedCloudBackup/
   app.py                  GUI, CLI and automation
   backup_core.py          ZIP, local backend, S3 adapter, history and restore
-  sample_files/           Two safe files for demonstration
+  sample_files/           Two safe files for testing
   requirements.txt        Boto3 dependency (optional for offline use)
   Run_Project.bat         Windows GUI launcher
-  Run_Offline_Demo.bat    Windows backup/history terminal demo
+  Run_Offline_Backup.bat    Windows backup/history terminal backup
   iam-policy-example.json Sample least-privilege policy
   test_backup.py          Offline automated tests
   README.md               This setup guide

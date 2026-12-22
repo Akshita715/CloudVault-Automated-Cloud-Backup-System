@@ -31,7 +31,7 @@ CloudVault is a local-first client for cloud object storage. The computer holds 
 
 ## Why two backends?
 
-Offline development and demonstration do not require AWS access. S3 mode demonstrates real API-based backup, object storage, IAM authentication and encryption at rest. Reusing a common interface reduces the need to duplicate logic.
+Offline development and testing do not require AWS access. S3 mode provides real API-based backup, object storage, IAM authentication and encryption at rest. Reusing a common interface reduces the need to duplicate logic.
 
 ## Security controls
 

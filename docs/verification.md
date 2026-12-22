@@ -1,6 +1,6 @@
-# Demo and verification
+# Backup and verification
 
-## Live demonstration
+## Live validation
 
 1. Open CloudVault in offline mode using Run_Project.bat.
 2. Choose sample_files and click Backup Now.

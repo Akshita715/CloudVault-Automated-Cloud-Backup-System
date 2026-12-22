@@ -1,2 +1,2 @@
-# Optional for Amazon S3 mode only. Offline demo uses Python's standard library.
+# Optional for Amazon S3 mode only. Offline mode uses Python's standard library.
 boto3>=1.34,<2
