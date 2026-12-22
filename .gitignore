@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+# Local storage and recovered data
+offline_cloud/
+restores/
+s3_restores/
+*.zip
+# Credentials and configuration
+.aws/
+.env
+.env.*
+*.pem
+*.key
+credentials
+config.local.*
+# Editor and machine-specific files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

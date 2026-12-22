@@ -1,0 +1,2 @@
+Cloud Computing Internship - sample notes
+Backup and restore test data.
